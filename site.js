@@ -77,26 +77,45 @@
   function isPastItem(item, today) {
     const end = itemEndDay(item);
     if (!end) return false;
-    return end < today;
+    if (end < today) return true;
+    // Multi-day: on the final calendar day, treat as past (wrap day).
+    const start = parseDay(item.date);
+    if (
+      item.dateEnd &&
+      start &&
+      start.getTime() < end.getTime() &&
+      end.getTime() === today.getTime()
+    ) {
+      return true;
+    }
+    return false;
   }
 
-  /**
-   * Upcoming by date (soonest first); undated after dated upcoming;
-   * past items rotated to the end (soonest-past first among past).
-   */
-  function sortByTimeline(items) {
-    if (!items || !items.length) return [];
+  /** Upcoming: soonest first. Past: most recent first. Undated stay with upcoming. */
+  function partitionByTimeline(items) {
+    if (!items || !items.length) return { upcoming: [], past: [] };
     const today = todayStart();
-    const tagged = items.map((item, index) => ({ item, index, past: isPastItem(item, today) }));
-    const cmp = (a, b) => {
+    const tagged = items.map((item, index) => ({
+      item,
+      index,
+      past: isPastItem(item, today),
+    }));
+    const byStartAsc = (a, b) => {
       const da = itemStartMs(a.item);
       const db = itemStartMs(b.item);
       if (da !== db) return da - db;
       return a.index - b.index;
     };
-    const upcoming = tagged.filter((t) => !t.past).sort(cmp);
-    const past = tagged.filter((t) => t.past).sort(cmp);
-    return [...upcoming, ...past].map((t) => t.item);
+    const byStartDesc = (a, b) => {
+      const da = itemStartMs(a.item);
+      const db = itemStartMs(b.item);
+      if (da !== db) return db - da;
+      return a.index - b.index;
+    };
+    return {
+      upcoming: tagged.filter((t) => !t.past).sort(byStartAsc).map((t) => t.item),
+      past: tagged.filter((t) => t.past).sort(byStartDesc).map((t) => t.item),
+    };
   }
 
   function sortedActions(actions) {
@@ -182,11 +201,16 @@
       .join("")}</ul>`;
   }
 
-  function renderActivityCards(items) {
-    return `<div class="activity-cards">${sortByTimeline(items)
+  function renderActivityCards(items, { past = false, emptyMessage = "" } = {}) {
+    if (!items.length) {
+      return `<p class="lane-empty">${escapeHtml(
+        emptyMessage || (past ? "No past events listed yet." : "Nothing upcoming right now.")
+      )}</p>`;
+    }
+    return `<div class="activity-cards">${items
       .map((item) => {
         const bands = (item.bands || []).join(" ");
-        return `<article class="activity-card${isPastItem(item, todayStart()) ? " is-past" : ""}" data-bands="${escapeHtml(bands)}">
+        return `<article class="activity-card${past ? " is-past" : ""}" data-bands="${escapeHtml(bands)}">
           <header class="activity-card-head">
             ${bandPills(item.bands)}
             <h3 class="activity-card-title">${escapeHtml(item.name)}</h3>
@@ -274,10 +298,64 @@
     if (!section) return;
     const titleEl = document.getElementById(`${sectionKey}-title`);
     const leadEl = document.getElementById(`${sectionKey}-lead`);
-    const listEl = document.getElementById(`${sectionKey}-list`);
     if (titleEl) titleEl.textContent = section.headline;
     if (leadEl) leadEl.textContent = section.lead;
-    if (listEl) listEl.innerHTML = renderActivityCards(section.items);
+
+    if (sectionKey === "events") {
+      const { upcoming, past } = partitionByTimeline(section.items || []);
+      const upEl = document.getElementById("events-panel-upcoming");
+      const pastEl = document.getElementById("events-panel-past");
+      if (upEl) {
+        upEl.innerHTML = renderActivityCards(upcoming, {
+          emptyMessage: section.upcomingEmpty,
+        });
+      }
+      if (pastEl) {
+        pastEl.innerHTML = renderActivityCards(past, {
+          past: true,
+          emptyMessage: section.pastEmpty,
+        });
+      }
+      return;
+    }
+
+    const listEl = document.getElementById(`${sectionKey}-list`);
+    if (listEl) listEl.innerHTML = renderActivityCards(section.items || []);
+  }
+
+  function initEventsTabs() {
+    const tabs = [...document.querySelectorAll("[data-events-tab]")];
+    const panels = [...document.querySelectorAll("[data-events-panel]")];
+    if (!tabs.length || !panels.length) return;
+
+    function activate(which) {
+      tabs.forEach((tab) => {
+        const on = tab.getAttribute("data-events-tab") === which;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        const on = panel.getAttribute("data-events-panel") === which;
+        panel.hidden = !on;
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => activate(tab.getAttribute("data-events-tab")));
+      tab.addEventListener("keydown", (e) => {
+        const i = tabs.indexOf(tab);
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next =
+            e.key === "ArrowRight"
+              ? tabs[(i + 1) % tabs.length]
+              : tabs[(i - 1 + tabs.length) % tabs.length];
+          next.focus();
+          activate(next.getAttribute("data-events-tab"));
+        }
+      });
+    });
   }
 
   function renderComing(site) {
@@ -375,14 +453,16 @@
     updateActive();
   }
 
-  function initBandFab() {
-    const fab = document.getElementById("band-fab");
+  function initFabDock() {
+    const dock = document.getElementById("fab-dock");
+    const bandFab = document.getElementById("band-fab");
+    const eventsFab = document.getElementById("events-tabs");
     const slot = document.getElementById("toc-fab-slot");
-    const home = fab && fab.parentElement;
-    if (!fab || !slot || !home) return;
+    const home = dock && dock.parentElement;
+    if (!dock || !bandFab || !eventsFab || !slot || !home) return;
 
     let activeBand = null;
-    const buttons = [...fab.querySelectorAll("[data-band]")];
+    const buttons = [...bandFab.querySelectorAll("[data-band]")];
     const filterRoots = ["#events-list", "#resources-list"]
       .map((sel) => document.querySelector(sel))
       .filter(Boolean);
@@ -416,46 +496,51 @@
       });
     });
 
-    function placeFab() {
+    function placeDock() {
       if (wideMq.matches) {
-        slot.appendChild(fab);
-        fab.classList.add("is-docked");
+        slot.appendChild(dock);
+        dock.classList.add("is-docked");
       } else {
-        home.appendChild(fab);
-        fab.classList.remove("is-docked");
+        home.appendChild(dock);
+        dock.classList.remove("is-docked");
       }
     }
 
-    const sectionIds = ["events", "resources"];
-    const inView = Object.fromEntries(sectionIds.map((id) => [id, false]));
+    const inView = { events: false, resources: false };
 
     function syncFabVisibility() {
-      const show = sectionIds.some((id) => inView[id]);
-      fab.hidden = !show;
-      fab.classList.toggle("is-visible", show);
-      document.body.classList.toggle("band-fab-open", show);
+      const showBand = inView.events || inView.resources;
+      const showEvents = inView.events;
+      bandFab.hidden = !showBand;
+      eventsFab.hidden = !showEvents;
+      const showDock = showBand || showEvents;
+      dock.hidden = !showDock;
+      dock.classList.toggle("is-visible", showDock);
+      document.body.classList.toggle("band-fab-open", showDock);
     }
 
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          inView[entry.target.id] = entry.isIntersecting;
+          if (entry.target.id === "events" || entry.target.id === "resources") {
+            inView[entry.target.id] = entry.isIntersecting;
+          }
         });
         syncFabVisibility();
       },
       { rootMargin: "0px 0px 0px 0px", threshold: [0, 0.01, 0.1] }
     );
-    sectionIds.forEach((id) => {
+    ["events", "resources"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
 
     if (typeof wideMq.addEventListener === "function") {
-      wideMq.addEventListener("change", placeFab);
+      wideMq.addEventListener("change", placeDock);
     } else {
-      wideMq.addListener(placeFab);
+      wideMq.addListener(placeDock);
     }
-    placeFab();
+    placeDock();
     applyFilter();
   }
 
@@ -469,8 +554,9 @@
     renderLane("resources", site);
     renderComing(site);
     renderContact(site);
+    initEventsTabs();
     initTocSpy();
-    initBandFab();
+    initFabDock();
   }
 
   main().catch((err) => {

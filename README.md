@@ -21,7 +21,7 @@ Push to `main` deploys via `.github/workflows/deploy-pages.yml`.
 
 | File | What to edit |
 |------|----------------|
-| `data/site.json` | Hero, who’s who, events (with `actions`: attend / perform / volunteer), resources, coming, contact. Use `date` / optional `dateEnd` (`YYYY-MM-DD`) — the page sorts soonest-first and rotates past dates to the end. Optional `subject` on an action is baked into mailto links for emails in that action’s `detail`. |
+| `data/site.json` | Hero, who’s who, events (with `actions`: attend / perform / volunteer), resources, coming, contact. Use `date` / optional `dateEnd` (`YYYY-MM-DD`) — Events splits into Upcoming (soonest first, including expected) and Past (most recent first). Optional `subject` on an action is baked into mailto links for emails in that action’s `detail`. |
 
 Program CTAs use the public inboxes (`contact@eglny.com`, `contact@elkgrovetoydrive.com`, `krewe@cpalss.com`, or `contact@cpalss.com`) — no forms. Do not put officer names, advisor emails, or private sheet links in JSON.
 

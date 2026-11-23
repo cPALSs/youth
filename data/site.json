@@ -79,7 +79,9 @@
   },
   "events": {
     "headline": "Events & projects",
-    "lead": "One card per event. Inside each card: attend as a guest, perform or compete, and/or volunteer — whichever lanes are open. Closest next is listed first.",
+    "lead": "One card per event. Inside each card: attend as a guest, perform or compete, and/or volunteer — whichever lanes are open.",
+    "upcomingEmpty": "Nothing upcoming right now — check Past, or come back later.",
+    "pastEmpty": "No past events listed yet.",
     "items": [
       {
         "id": "camp-horizon",
@@ -91,12 +93,12 @@
         "when": "Fri–Sun Aug 14–16, 2026 · D.L. Bliss State Park (Tahoe)",
         "bands": ["college"],
         "about": "A summer camping retreat for college VSA students — team activities and friends from other schools.",
-        "url": "https://forms.gle/NdLE9EeMS9FXrHVQ9",
-        "urlLabel": "Camp Horizon late registration",
+        "url": "https://norcaluvsa.org",
+        "urlLabel": "norcaluvsa.org",
         "actions": [
           {
             "type": "attend",
-            "detail": "Fill out [Late registration form](https://forms.gle/NdLE9EeMS9FXrHVQ9) — or ask your VSA"
+            "detail": "Ask your VSA — registration opens each summer on norcaluvsa.org"
           }
         ]
       },
@@ -132,7 +134,7 @@
         "org": "cPALSs",
         "orgUrl": "https://www.cpalss.com",
         "date": "2026-12-06",
-        "when": "Sun Dec 6, 2026 · 3:30–7:30 PM (tentative) · District 56 · 10th year",
+        "when": "Sun Dec 6, 2026 · 3:30–7:30 PM · District 56 · 10th year",
         "bands": ["hs", "college"],
         "about": "A free night for families — Santa, dinner, crafts, and shows. Unwrapped toys go to kids who need them.",
         "url": "https://elkgrovetoydrive.com",
@@ -144,7 +146,7 @@
           },
           {
             "type": "volunteer",
-            "detail": "Volunteer the day of or help plan earlier — contact@elkgrovetoydrive.com"
+            "detail": "Day-of interest sign-up on the [volunteer page](https://elkgrovetoydrive.com/volunteer/) — waitlisted until approved"
           }
         ]
       },
@@ -186,8 +188,8 @@
           },
           {
             "type": "perform",
-            "detail": "Youth Culture Day — culture clubs (advisor OK required) for dance or culture sets. Ask an officer + your advisor — eglny.com or contact@eglny.com",
-            "subject": "Youth Culture Day"
+            "label": "Perform & Participate",
+            "detail": "TBD — watch eglny.com for youth performance and participation details"
           },
           {
             "type": "volunteer",
@@ -197,7 +199,7 @@
         ]
       },
       {
-        "id": "summit",
+        "id": "summit-xviii",
         "name": "NorCal UVSA Summit XVIII",
         "org": "NorCal UVSA",
         "orgUrl": "https://norcaluvsa.org",
@@ -205,13 +207,32 @@
         "dateEnd": "2026-11-22",
         "when": "Fri–Sun Nov 20–22, 2026 · UC Santa Cruz · Where the Current Meets the Earth",
         "bands": ["college"],
-        "about": "A weekend leadership conference for college VSAs — workshops, bonding, and service. Member schools take turns hosting; this year is at UC Santa Cruz.",
+        "about": "A weekend leadership conference for college VSAs — workshops, bonding, and service. Member schools take turns hosting; 2026 was at UC Santa Cruz.",
         "url": "https://norcaluvsa.org/summit-xviii",
         "urlLabel": "norcaluvsa.org/summit-xviii",
         "actions": [
           {
             "type": "attend",
-            "detail": "Register at norcaluvsa.org/summit-xviii or ask your VSA board"
+            "detail": "Ask your VSA board about next year’s Summit — norcaluvsa.org"
+          }
+        ]
+      },
+      {
+        "id": "summit",
+        "name": "NorCal UVSA Summit",
+        "org": "NorCal UVSA",
+        "orgUrl": "https://norcaluvsa.org",
+        "date": "2027-11-19",
+        "dateEnd": "2027-11-21",
+        "when": "Around November 2027 (expected)",
+        "bands": ["college"],
+        "about": "Annual weekend leadership conference for college VSAs — workshops, bonding, and service. Member schools take turns hosting. Follow NorCal UVSA for the host campus and signup.",
+        "url": "https://norcaluvsa.org",
+        "urlLabel": "norcaluvsa.org",
+        "actions": [
+          {
+            "type": "attend",
+            "detail": "Watch norcaluvsa.org and ask your VSA board when registration opens"
           }
         ]
       },
@@ -219,8 +240,8 @@
         "id": "mv",
         "name": "Miss & Miss Teen Vietnam Northern California",
         "org": "Miss & Miss Teen Vietnam Northern California",
-        "date": "2027-01-10",
-        "when": "Usually January (next date TBA — watch Instagram)",
+        "date": "2027-07-15",
+        "when": "Around July 2027 (expected)",
         "bands": ["hs", "college"],
         "about": "A pageant and leadership program for young Vietnamese American women. Watch the show, compete, or help behind the scenes.",
         "instagram": "missvietnamnorcal",

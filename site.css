@@ -563,6 +563,12 @@ body.is-past-hero .site-header {
   color: var(--ink-muted);
 }
 
+.lane-empty {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.95rem;
+}
+
 .band-block + .band-block {
   margin-top: 2.25rem;
 }
@@ -884,14 +890,44 @@ body.is-past-hero .site-header {
   display: none;
 }
 
-.band-fab {
+.fab-dock {
   position: fixed;
   z-index: 40;
   left: 50%;
   bottom: max(1.15rem, env(safe-area-inset-bottom, 0px) + 0.85rem);
   transform: translateX(-50%) translateY(0.35rem);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100vw - 1.5rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fab-dock.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.fab-dock[hidden] {
+  display: none !important;
+}
+
+.fab-dock.is-visible:not([hidden]) {
+  display: flex;
+}
+
+.band-fab {
+  position: static;
   display: inline-flex;
   align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
   padding: 0;
   border: 1px solid rgba(242, 245, 248, 0.18);
@@ -899,23 +935,10 @@ body.is-past-hero .site-header {
   background: rgba(12, 30, 48, 0.92);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(10px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.band-fab.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
 }
 
 .band-fab[hidden] {
   display: none !important;
-}
-
-.band-fab.is-visible:not([hidden]) {
-  display: inline-flex;
 }
 
 .band-fab-btn {
@@ -929,9 +952,10 @@ body.is-past-hero .site-header {
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1;
-  padding: 0.85rem 1.15rem;
+  padding: 0.85rem 0.95rem;
+  white-space: nowrap;
+  width: fit-content;
   cursor: pointer;
-  min-width: 7.5rem;
 }
 
 .band-fab-btn + .band-fab-btn {
@@ -968,27 +992,34 @@ body.is-past-hero .site-header {
 }
 
 @media (min-width: 1100px) {
-  .band-fab.is-docked {
+  .fab-dock.is-docked {
     position: static;
     left: auto;
     bottom: auto;
     transform: none;
-    width: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.55rem;
     margin-top: 1.35rem;
+    max-width: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .fab-dock.is-docked.is-visible {
+    transform: none;
+  }
+
+  .fab-dock.is-docked .band-fab {
     box-shadow: none;
     backdrop-filter: none;
   }
 
-  .band-fab.is-docked.is-visible {
-    transform: none;
-  }
-
-  .band-fab.is-docked .band-fab-btn {
-    flex: 1;
-    min-width: 0;
-    padding: 0.7rem 0.45rem;
+  .fab-dock.is-docked .band-fab-btn {
+    padding: 0.7rem 0.85rem;
     font-size: 0.72rem;
-    text-align: center;
   }
 }
 
@@ -1003,7 +1034,7 @@ body.is-past-hero .site-header {
   }
 
   .btn,
-  .band-fab {
+  .fab-dock {
     transition: none;
   }
 }

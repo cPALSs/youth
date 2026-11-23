@@ -95,7 +95,23 @@
           <div class="section-inner section-inner-wide">
             <h2 id="events-title"></h2>
             <p class="section-lead" id="events-lead"></p>
-            <div id="events-list"></div>
+            <div id="events-list">
+              <div
+                class="events-panel"
+                role="tabpanel"
+                id="events-panel-upcoming"
+                aria-labelledby="events-tab-upcoming"
+                data-events-panel="upcoming"
+              ></div>
+              <div
+                class="events-panel"
+                role="tabpanel"
+                id="events-panel-past"
+                aria-labelledby="events-tab-past"
+                data-events-panel="past"
+                hidden
+              ></div>
+            </div>
           </div>
         </section>
 
@@ -131,19 +147,52 @@
     <p class="footer-note">For Vietnamese American students and Viet clubs in Greater Sacramento.</p>
   </footer>
 
-  <div
-    class="band-fab"
-    id="band-fab"
-    hidden
-    role="group"
-    aria-label="Filter by high school or college"
-  >
-    <button type="button" class="band-fab-btn" data-band="hs" aria-pressed="false">
-      High school
-    </button>
-    <button type="button" class="band-fab-btn" data-band="college" aria-pressed="false">
-      College
-    </button>
+  <div class="fab-dock" id="fab-dock">
+    <div
+      class="band-fab"
+      id="band-fab"
+      hidden
+      role="group"
+      aria-label="Filter by high school or college"
+    >
+      <button type="button" class="band-fab-btn" data-band="hs" aria-pressed="false">
+        High school
+      </button>
+      <button type="button" class="band-fab-btn" data-band="college" aria-pressed="false">
+        College
+      </button>
+    </div>
+    <div
+      class="band-fab"
+      id="events-tabs"
+      hidden
+      role="tablist"
+      aria-label="Upcoming or past events"
+    >
+      <button
+        type="button"
+        class="band-fab-btn is-active"
+        role="tab"
+        id="events-tab-upcoming"
+        aria-selected="true"
+        aria-controls="events-panel-upcoming"
+        data-events-tab="upcoming"
+      >
+        Upcoming
+      </button>
+      <button
+        type="button"
+        class="band-fab-btn"
+        role="tab"
+        id="events-tab-past"
+        aria-selected="false"
+        aria-controls="events-panel-past"
+        data-events-tab="past"
+        tabindex="-1"
+      >
+        Past
+      </button>
+    </div>
   </div>
 
   <script src="site.js" defer></script>
