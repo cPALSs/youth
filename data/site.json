@@ -188,13 +188,22 @@
           },
           {
             "type": "perform",
-            "label": "Perform & Participate",
-            "detail": "TBD — watch eglny.com for youth performance and participation details"
+            "label": "Compete",
+            "detail": "High school lion dance clubs: compete on the Main Stage Sun Feb 14, 11:30 AM–1 PM for a top prize of $1,000 — [register your club](https://eglny.com/activity-signups/)"
+          },
+          {
+            "type": "perform",
+            "label": "Perform or speak",
+            "detail": "Dancers, musicians, and speakers: [send a stage request](https://eglny.com/activity-signups/)"
           },
           {
             "type": "volunteer",
-            "detail": "Help run the festival — setup, directing guests, staffing a zone — contact@eglny.com",
-            "subject": "Lunar New Year Tết volunteer"
+            "detail": "Day-of shifts Fri–Sun Feb 12–14 for high school students and adults — service hours verified, food on your shift — [volunteer page](https://eglny.com/volunteer/). Waitlisted until approved."
+          },
+          {
+            "type": "apply",
+            "label": "Join the team",
+            "detail": "College students: open Coordinator roles on the [Team page](https://eglny.com/team/)"
           }
         ]
       },
